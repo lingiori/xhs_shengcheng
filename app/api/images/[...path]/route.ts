@@ -1,0 +1,34 @@
+import { NextRequest } from 'next/server'
+import fs from 'fs'
+import path from 'path'
+import { env } from '@/lib/env'
+
+export async function GET(_req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
+  const { path: segments } = await params
+  const dataDir = env.DATA_DIR
+  const imagePath = path.join(dataDir, 'images', ...segments)
+
+  // Prevent path traversal
+  const resolved = path.resolve(imagePath)
+  const allowedRoot = path.resolve(path.join(dataDir, 'images'))
+  if (!resolved.startsWith(allowedRoot)) {
+    return Response.json({ ok: false, error: { code: 'E_BAD_REQUEST', message: '非法路径', recoverable: false } }, { status: 400 })
+  }
+
+  if (!fs.existsSync(resolved)) {
+    return Response.json({ ok: false, error: { code: 'E_NOT_FOUND', message: '图片不存在', recoverable: false } }, { status: 404 })
+  }
+
+  const ext = path.extname(resolved).toLowerCase()
+  const contentTypeMap: Record<string, string> = {
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.png': 'image/png',
+    '.gif': 'image/gif',
+    '.webp': 'image/webp',
+  }
+  const contentType = contentTypeMap[ext] || 'application/octet-stream'
+  const buf = fs.readFileSync(resolved)
+
+  return new Response(buf, { headers: { 'Content-Type': contentType } })
+}
