@@ -9,6 +9,19 @@ const querySchema = z.object({
   status: z.string().optional(),
 })
 
+/**
+ * GET /api/notes
+ * 获取历史笔记列表（分页+筛选）
+ *
+ * 查询参数：
+ * - limit: number (1-100, 默认20) - 每页数量
+ * - offset: number (>=0, 默认0) - 偏移量
+ * - sourceType: string - 按来源类型筛选（topic/xiaohongshu/ali1688/douyin/taobao）
+ * - status: string - 按状态筛选（draft/finalized）
+ *
+ * 成功响应：{ ok: true, data: { items: NoteItem[], total: number } }
+ * 失败响应：{ ok: false, error: { code, message, recoverable } }
+ */
 export async function GET(req: NextRequest) {
   const url = new URL(req.url)
   const parsed = querySchema.safeParse({
@@ -25,6 +38,12 @@ export async function GET(req: NextRequest) {
   return Response.json({ ok: true, data: result })
 }
 
+/**
+ * DELETE /api/notes
+ * 清空所有历史笔记
+ *
+ * 成功响应：{ ok: true, data: { deletedCount: number } }
+ */
 export async function DELETE() {
   const count = deleteAllNotes()
   return Response.json({ ok: true, data: { deletedCount: count } })

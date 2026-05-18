@@ -4,6 +4,16 @@ import fs from 'fs'
 import path from 'path'
 import archiver from 'archiver'
 
+/**
+ * GET /api/notes/[id]/export
+ * 导出单条笔记为 ZIP 文件（含 note.json + note.txt + 图片）
+ *
+ * 路由参数（Next.js 16 Promise 风格）：
+ * - id: string - 笔记ID
+ *
+ * 成功响应：application/zip (Content-Disposition: attachment)
+ * 失败响应：{ ok: false, error: { code: 'E_NOT_FOUND', message, recoverable } } (404)
+ */
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const note = getNoteById(id)

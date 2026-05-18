@@ -2,6 +2,12 @@ import { NextRequest } from 'next/server'
 import { z } from 'zod'
 import { getAllSettings, setSetting } from '@/lib/storage/settings'
 
+/**
+ * GET /api/settings
+ * 获取当前系统配置（LLM 配置、数据目录等）
+ *
+ * 成功响应：{ ok: true, data: Record<string, string> }
+ */
 export async function GET() {
   const settings = getAllSettings()
   return Response.json({ ok: true, data: settings })
@@ -19,6 +25,20 @@ const putSchema = z.object({
   }).optional(),
 })
 
+/**
+ * PUT /api/settings
+ * 更新系统配置
+ *
+ * 请求体：
+ * - llm.provider: string - LLM 厂商（如 deepseek）
+ * - llm.baseUrl: string - API Base URL
+ * - llm.model: string - 模型名称
+ * - llm.apiKey: string - API Key
+ * - paths.dataDir: string - 数据存储目录
+ *
+ * 成功响应：{ ok: true, data: Record<string, string> }
+ * 失败响应：{ ok: false, error: { code, message, recoverable } } (400)
+ */
 export async function PUT(req: NextRequest) {
   const body = await req.json()
   const parsed = putSchema.safeParse(body)

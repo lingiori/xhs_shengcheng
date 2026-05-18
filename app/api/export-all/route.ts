@@ -4,6 +4,12 @@ import fs from 'fs'
 import path from 'path'
 import archiver from 'archiver'
 
+/**
+ * GET /api/export-all
+ * 导出全部数据为 ZIP 文件（含 notes.json + settings.json + 所有图片）
+ *
+ * 成功响应：application/zip (Content-Disposition: attachment; filename="export-all.zip")
+ */
 export async function GET() {
   const db = getDb()
   const stmt = db.prepare('SELECT id, title, body, tags, images, source_type, status, created_at FROM notes ORDER BY created_at DESC')

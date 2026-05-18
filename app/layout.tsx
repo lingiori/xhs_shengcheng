@@ -15,6 +15,15 @@ export const metadata: Metadata = {
   description: "输入主题/链接，生成经典图文小红书笔记",
 };
 
+/**
+ * 根布局 (Root Layout)
+ * 全局页面框架，所有路由共享
+ * - Geist 字体（CSS 变量 --font-geist-sans）
+ * - ThemeProvider (next-themes，class 模式，默认 light 主题)
+ * - TooltipProvider (Radix UI)
+ * - Toaster (sonner，顶部居中通知)
+ * - HTML lang="zh-CN"
+ */
 export default function RootLayout({
   children,
 }: Readonly<{

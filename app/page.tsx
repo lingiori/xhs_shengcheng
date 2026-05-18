@@ -32,6 +32,16 @@ interface GeneratedNote {
   tags: string[];
 }
 
+/**
+ * / 首页
+ * 输入主题文字或平台链接，SSE 流式生成小红书笔记
+ * 左栏：输入框 + 编辑器（标题/正文/标签）+ 操作按钮（复制/导出/重新生成）
+ * 右栏：手机预览（模拟小红书风格排版）
+ *
+ * 调用的 API：
+ * - POST /api/generate - SSE 主生成流程
+ * - GET /api/notes/[id]/export - 导出笔记 ZIP
+ */
 export default function HomePage() {
   const [input, setInput] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");

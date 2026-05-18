@@ -1,5 +1,11 @@
 import { callOpenCli } from '@/lib/opencli'
 
+/**
+ * GET /api/healthz/platforms
+ * 各平台登录态检查：检查小红书、1688、豆包的登录状态
+ *
+ * 成功响应：{ ok: true, data: { xiaohongshu: { loggedIn }, ali1688: { loggedIn }, doubao: { loggedIn } } }
+ */
 export async function GET() {
   const platforms = { xiaohongshu: false, ali1688: false, doubao: false }
 

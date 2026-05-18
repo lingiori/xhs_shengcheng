@@ -37,6 +37,21 @@ interface NoteDetail {
   updatedAt: number;
 }
 
+/**
+ * /note/[id] 笔记详情/编辑页
+ * 动态路由，支持查看、编辑、保存、复制、导出、删除笔记
+ * 左栏：编辑器（标题/正文/标签）+ 操作按钮
+ * 右栏：手机预览
+ *
+ * 路由参数：
+ * - id: string - 笔记ID
+ *
+ * 调用的 API：
+ * - GET /api/notes/[id] - 获取笔记详情
+ * - PATCH /api/notes/[id] - 保存编辑
+ * - GET /api/notes/[id]/export - 导出笔记 ZIP
+ * - DELETE /api/notes/[id] - 删除笔记
+ */
 export default function NoteDetailPage() {
   const params = useParams();
   const router = useRouter();

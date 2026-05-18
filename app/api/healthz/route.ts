@@ -2,6 +2,12 @@ import { detectOpenCli } from '@/lib/opencli'
 import { testLlmConnectivity } from '@/lib/llm/client'
 import { env } from '@/lib/env'
 
+/**
+ * GET /api/healthz
+ * 系统健康检查：检查 OpenCLI、Browser Bridge、LLM 连通性
+ *
+ * 成功响应：{ ok: true, data: { opencli: { healthy, version }, browserBridge: { healthy }, llm: { healthy, latencyMs, error } } }
+ */
 export async function GET() {
   const opencli = await detectOpenCli()
   const llm = await testLlmConnectivity({

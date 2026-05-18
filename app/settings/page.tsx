@@ -25,6 +25,16 @@ interface LlmConfig {
   apiKey: string;
 }
 
+/**
+ * /settings 设置页
+ * LLM 配置管理（厂商/模型/API Key/Base URL），连通测试
+ * 展示数据目录信息
+ *
+ * 调用的 API：
+ * - GET /api/settings - 获取当前配置
+ * - PUT /api/settings - 保存配置
+ * - POST /api/settings/test-llm - 测试 LLM 连通性
+ */
 export default function SettingsPage() {
   const [llm, setLlm] = useState<LlmConfig>({
     provider: "deepseek",

@@ -25,6 +25,15 @@ interface NoteItem {
   createdAt: number;
 }
 
+/**
+ * /history 历史记录页
+ * 展示历史笔记列表，支持网格/列表视图切换，删除笔记
+ * 点击笔记卡片跳转至 /note/[id] 详情页
+ *
+ * 调用的 API：
+ * - GET /api/notes - 获取笔记列表
+ * - DELETE /api/notes/[id] - 删除单条笔记
+ */
 export default function HistoryPage() {
   const [notes, setNotes] = useState<NoteItem[]>([]);
   const [loading, setLoading] = useState(true);

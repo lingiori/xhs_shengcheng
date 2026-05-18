@@ -1,3 +1,9 @@
+/**
+ * GET /api/docs
+ * Swagger API 文档页面：返回内嵌 OpenAPI 3.1.0 规范的 Swagger UI HTML 页面
+ *
+ * 响应：text/html; charset=utf-8
+ */
 export async function GET() {
   const html = `<!DOCTYPE html>
 <html lang="zh-CN">

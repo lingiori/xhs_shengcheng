@@ -12,6 +12,22 @@ const requestSchema = z.object({
   prompt: z.string().optional(),
 })
 
+/**
+ * POST /api/generate/rewrite
+ * SSE 段落局部重写：对笔记中选中的文本进行 AI 重写
+ *
+ * 请求体：
+ * - noteId: string (必填) - 笔记ID
+ * - selectedText: string (必填) - 选中的待重写文本
+ * - surroundingContext: string - 上下文文本，默认使用笔记正文
+ * - prompt: string - 自定义重写指令
+ *
+ * 响应：text/event-stream (SSE)
+ * 事件阶段：
+ * - generate: { phase, chunk } LLM 流式重写文本片段
+ * - final: { phase, note, noteId } 重写完成
+ * - error: { phase, code, message, recoverable } 错误信息
+ */
 export async function POST(req: NextRequest) {
   const body = await req.json()
   const parsed = requestSchema.safeParse(body)

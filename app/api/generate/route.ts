@@ -21,6 +21,25 @@ const requestSchema = z.object({
   }).optional(),
 })
 
+/**
+ * POST /api/generate
+ * SSE 主生成流程：识别来源 → 抽取内容 → 下载图片 → LLM 流式生成 → 选封面 → 保存笔记
+ *
+ * 请求体：
+ * - input: string (必填) - 用户输入的主题文字或平台链接
+ * - options.regenerate: 'all' | 'title' | 'body' | 'tags' | 'none' - 重生成范围
+ * - options.noteId: string - 已有笔记ID，传入时为重新生成
+ * - options.imageCount: number (1-6) - 期望图片数量
+ * - options.skipAiImage: boolean - 是否跳过AI图片生成
+ *
+ * 响应：text/event-stream (SSE)
+ * 事件阶段：
+ * - detect: { phase, sourceType } 识别来源类型
+ * - extract: { phase, status, downloaded?, total?, pack? } 抽取内容与下载图片
+ * - generate: { phase, chunk } LLM 流式生成文本片段
+ * - final: { phase, note, noteId } 生成完成，返回笔记和ID
+ * - error: { phase, code, message, recoverable } 错误信息
+ */
 export async function POST(req: NextRequest) {
   const body = await req.json()
   const parsed = requestSchema.safeParse(body)

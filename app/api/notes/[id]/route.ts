@@ -12,6 +12,16 @@ const patchSchema = z.object({
   status: z.enum(['draft', 'finalized']).optional(),
 })
 
+/**
+ * GET /api/notes/[id]
+ * 获取单条笔记详情
+ *
+ * 路由参数（Next.js 16 Promise 风格）：
+ * - id: string - 笔记ID
+ *
+ * 成功响应：{ ok: true, data: NoteRecord }
+ * 失败响应：{ ok: false, error: { code: 'E_NOT_FOUND', message, recoverable } } (404)
+ */
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const note = getNoteById(id)
@@ -21,6 +31,24 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
   return Response.json({ ok: true, data: note })
 }
 
+/**
+ * PATCH /api/notes/[id]
+ * 更新笔记（部分更新）
+ *
+ * 路由参数（Next.js 16 Promise 风格）：
+ * - id: string - 笔记ID
+ *
+ * 请求体：
+ * - title: string - 标题
+ * - body: string - 正文
+ * - tags: string[] - 标签数组
+ * - coverImage: string | null - 封面图片路径
+ * - images: string[] - 图片路径数组
+ * - status: 'draft' | 'finalized' - 笔记状态
+ *
+ * 成功响应：{ ok: true, data: NoteRecord }
+ * 失败响应：{ ok: false, error: { code, message, recoverable } } (400/404)
+ */
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const body = await req.json()
@@ -44,6 +72,16 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   return Response.json({ ok: true, data: note })
 }
 
+/**
+ * DELETE /api/notes/[id]
+ * 删除单条笔记
+ *
+ * 路由参数（Next.js 16 Promise 风格）：
+ * - id: string - 笔记ID
+ *
+ * 成功响应：{ ok: true, data: { deleted: true } }
+ * 失败响应：{ ok: false, error: { code: 'E_NOT_FOUND', message, recoverable } } (404)
+ */
 export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const deleted = deleteNote(id)
